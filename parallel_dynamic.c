@@ -95,8 +95,8 @@ int main() {
     if (fscanf(fcheck, "%d", &inputSize) != 1) { fprintf(stderr,"bad input file\n"); fclose(fcheck); return 1; }
     fclose(fcheck);
 
-    fcheck = fopen("kernel1_25.txt","r");
-    if (!fcheck) { perror("kernel1_25.txt open"); return 1; }
+    fcheck = fopen("kernel1_large.txt","r");
+    if (!fcheck) { perror("kernel1_large.txt open"); return 1; }
     if (fscanf(fcheck, "%d", &kernelSize) != 1) { fprintf(stderr,"bad kernel file\n"); fclose(fcheck); return 1; }
     fclose(fcheck);
 
@@ -107,9 +107,9 @@ int main() {
     if (!input || !kernel1 || !kernel2 || !kernel3) { fprintf(stderr,"malloc failed\n"); return 1; }
 
     readMatrixFromFile("large_input.txt", input, &inputSize);
-    readMatrixFromFile("kernel1_25.txt", kernel1, &kernelSize);
-    readMatrixFromFile("kernel2_25.txt", kernel2, &kernelSize);
-    readMatrixFromFile("kernel3_25.txt", kernel3, &kernelSize);
+    readMatrixFromFile("kernel1_large.txt", kernel1, &kernelSize);
+    readMatrixFromFile("kernel2_large.txt", kernel2, &kernelSize);
+    readMatrixFromFile("kernel3_large.txt", kernel3, &kernelSize);
 
     struct timespec start, end;
     if (clock_gettime(CLOCK_MONOTONIC, &start) != 0) perror("clock_gettime - start");
